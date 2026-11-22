@@ -11,6 +11,6 @@
     "dev:api": "npm run build:rules && npm run start:dev -w api",
     "dev:web": "npm run dev -w web",
     "test": "npm test -w @skellobis/labor-rules && npm test -w api",
-    "build": "npm run build:rules && npm run build -w api && npm run build -w web"
+    "build": "npm run build:rules && npm run generate -w api && npm run build -w api && npm run build -w web"
   }
 }

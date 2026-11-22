@@ -12,7 +12,7 @@
  *
  * Validating stores the paid hours; the raw clockings are never changed.
  */
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useParams } from "react-router";
 import {
   api,
