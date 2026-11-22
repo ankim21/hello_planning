@@ -54,6 +54,29 @@ invented, at the site Petit Bao Bastille, with the password `dev-password-123`:
 - Tablet (clocking): http://localhost:5173/kiosk, code `demo-tablet-token-for-development-only`, PIN `1234` for everyone.
 - Tests: `npm test`.
 
+## Putting it online
+
+The whole application runs as one container ([Dockerfile](Dockerfile)): the
+API, which also serves the web screens, next to a PostgreSQL database. At each
+start it applies the database migrations and makes sure the first
+administrator exists.
+
+**On Render** (the blueprint [render.yaml](render.yaml) describes both):
+
+1. Render → New → Blueprint → choose this repository.
+2. Give the three values it asks for: `SEED_ADMIN_EMAIL` and
+   `SEED_ADMIN_PASSWORD` (the first administrator's login), and `APP_URL` (the
+   address Render shows for the service, like `https://planning.onrender.com`).
+3. Wait for the first deployment, open the address, log in as that administrator.
+
+**On another host** (Railway, Fly.io…): deploy the Dockerfile and set
+`DATABASE_URL`, `JWT_SECRET` (32 characters or more: `openssl rand -hex 32`),
+`SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` and `APP_URL`. The host gives `PORT`.
+
+The database starts empty: sites and posts, one administrator, no employees.
+Demo people are never created online. [vercel.json](vercel.json) only serves the
+screens, without the API: logging in does not work there.
+
 ## E-mail
 
 The app e-mails a link to choose a password, for new accounts and forgotten

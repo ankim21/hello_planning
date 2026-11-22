@@ -10,6 +10,7 @@
     "build:rules": "npm run build -w @skellobis/labor-rules",
     "dev:api": "npm run build:rules && npm run start:dev -w api",
     "dev:web": "npm run dev -w web",
+    "start:hosted": "npm run migrate:deploy -w api && npm run seed -w api && npm run start:prod -w api",
     "test": "npm test -w @skellobis/labor-rules && npm test -w api",
     "build": "npm run build:rules && npm run generate -w api && npm run build -w api && npm run build -w web"
   }

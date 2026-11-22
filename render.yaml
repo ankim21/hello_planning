@@ -1,0 +1,33 @@
+# Render blueprint: one web service (this repository's Dockerfile) and one
+# PostgreSQL database. In Render: New → Blueprint → choose this repository.
+#
+# Render asks for the three values marked "sync: false" when it is created.
+databases:
+  - name: planning-db
+    plan: free
+    region: frankfurt
+
+services:
+  - type: web
+    name: planning
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: planning-db
+          property: connectionString
+      # Signs the login cookie. Generated once by Render, never shown here.
+      - key: JWT_SECRET
+        generateValue: true
+      # The first administrator, created at the first start.
+      - key: SEED_ADMIN_EMAIL
+        sync: false
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
+      # The public address of the application, used in e-mailed links,
+      # for example https://planning.onrender.com
+      - key: APP_URL
+        sync: false

@@ -12,6 +12,10 @@ const schema = z.object({
   SMTP_URL: z.string().optional().transform((url) => url || undefined),
   MAIL_FROM: z.string().default('PLANetBAO <no-reply@example.com>'),
   APP_URL: z.string().default('http://localhost:5173'),
+  // Folder of the built web app (apps/web/dist). Set on a host that runs one
+  // process for everything: the API then serves the screens too. Left empty
+  // in development, where Vite serves them on its own port.
+  WEB_DIST: z.string().optional().transform((dir) => dir || undefined),
 });
 
 export const config = schema.parse(process.env);

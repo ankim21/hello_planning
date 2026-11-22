@@ -1,0 +1,11 @@
+# Never sent into the image: installed or built files, secrets, real staff data.
+node_modules
+**/node_modules
+**/dist
+apps/api/src/generated
+.git
+.env
+**/.env
+data
+docs
+*.tsbuildinfo
