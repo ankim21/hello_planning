@@ -71,11 +71,13 @@ export function decimalHours(minutes: number): string {
   return `${Number((minutes / 60).toFixed(2))}h`
 }
 
-/** Minutes between two HH:MM times; an end at or before the start is next day. */
+/** Minutes between two HH:MM times; an end before the start is the next day. */
 export function minutesBetween(start: string, end: string): number {
   const toMinutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3))
   const length = toMinutes(end) - toMinutes(start)
-  return length <= 0 ? length + 24 * 60 : length
+  // An end before the start is after midnight. The same time twice is no time
+  // at all (a clock-in and clock-out within the minute), not 24 hours.
+  return length < 0 ? length + 24 * 60 : length
 }
 
 const CONTRACT_KINDS: Record<string, string> = {

@@ -134,6 +134,12 @@ export function computeEntry(
     }
   }
 
+  // The counted time never runs backwards. Someone who clocks out before the
+  // planned start (in and out again ahead of their shift) counts nothing:
+  // without this, "starts at the planned 18:00, ended at 14:51" would read as
+  // a night of work.
+  if (countedEnd !== null && countedEnd < countedStart) countedEnd = countedStart;
+
   // The break planned on the shift is deducted (20 minutes unless the planner
   // changed it). A clocked break is reported to the manager but does not
   // change the deduction (open question in the spec:

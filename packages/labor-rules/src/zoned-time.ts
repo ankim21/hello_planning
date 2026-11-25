@@ -68,8 +68,9 @@ export function mondayOf(date: string): string {
 
 /**
  * Start and end instants of a shift given as wall-clock times on one day.
- * An end at or before the start means the shift finishes after midnight:
- * 16:30 → 00:30 ends on the following day.
+ * An end before the start means the shift finishes after midnight:
+ * 16:30 → 00:30 ends on the following day. The same time twice is nothing
+ * at all (someone who clocks in and out within the minute), not 24 hours.
  */
 export function shiftInstants(
   date: string,
@@ -77,7 +78,7 @@ export function shiftInstants(
   end: string,
   timeZone: string,
 ): { startsAt: Date; endsAt: Date } {
-  const endDate = end <= start ? addDays(date, 1) : date;
+  const endDate = end < start ? addDays(date, 1) : date;
   return {
     startsAt: zonedDateTime(date, start, timeZone),
     endsAt: zonedDateTime(endDate, end, timeZone),

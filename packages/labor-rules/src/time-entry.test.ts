@@ -100,6 +100,30 @@ describe('computeEntry — breaks and totals', () => {
     expect(entry.workedMinutes).toBe(0);
   });
 
+  it('counts nothing for a clock-in and clock-out within the same minute', () => {
+    // 12:54:32 in, 12:54:41 out: nine seconds, not a day.
+    const quick = {
+      clockIn: new Date(t('12:54').getTime() + 32_000),
+      clockOut: new Date(t('12:54').getTime() + 41_000),
+      clockedBreakMinutes: 0,
+    };
+    for (const planned of [null, shift('10:00', '15:00')]) {
+      const entry = computeEntry(quick, planned);
+      expect(entry.countedStart).toEqual(t('12:54'));
+      expect(entry.countedEnd).toEqual(t('12:54'));
+      expect(entry.workedMinutes).toBe(0);
+    }
+  });
+
+  it('counts nothing when the clock-out comes before the planned start', () => {
+    // In at 14:50 and out at 14:51, ahead of an 18:00 shift.
+    const entry = computeEntry(pair('14:50', '14:51'), shift('18:00', '23:00'));
+    expect(entry.countedStart).toEqual(t('18:00'));
+    expect(entry.countedEnd).toEqual(t('18:00'));
+    expect(entry.workedMinutes).toBe(0);
+    expect(entry.flags).toEqual(['EARLY_DEPARTURE']);
+  });
+
   it('flags a clocked break that differs from the automatic one', () => {
     const entry = computeEntry(
       pair('10:00', '15:00', 35),

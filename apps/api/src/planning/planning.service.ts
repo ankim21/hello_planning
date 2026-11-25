@@ -1098,6 +1098,10 @@ export class PlanningService {
       );
     }
 
+    // A shift lasts some time: the same hour twice is a typing slip.
+    if (input.start === input.end) {
+      throw new BadRequestException("L'heure de fin doit être différente de l'heure de début");
+    }
     const { startsAt, endsAt } = shiftInstants(
       input.date,
       input.start,

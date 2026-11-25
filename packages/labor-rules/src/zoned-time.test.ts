@@ -43,4 +43,16 @@ describe('shiftInstants', () => {
     // 8 hours minus a 20-minute break = 7h40, as on the planning card.
     expect(plannedMinutes(startsAt, endsAt, 20)).toBe(460);
   });
+
+  it('gives no time at all when the end is the start, not 24 hours', () => {
+    const { startsAt, endsAt } = shiftInstants('2026-11-25', '12:54', '12:54', 'Europe/Paris');
+    expect(endsAt).toEqual(startsAt);
+    expect(plannedMinutes(startsAt, endsAt, 0)).toBe(0);
+    expect(plannedMinutes(startsAt, endsAt, 20)).toBe(0);
+  });
+
+  it('still crosses midnight one minute short of a full day', () => {
+    const { startsAt, endsAt } = shiftInstants('2026-11-25', '12:54', '12:53', 'Europe/Paris');
+    expect(plannedMinutes(startsAt, endsAt, 0)).toBe(24 * 60 - 1);
+  });
 });
