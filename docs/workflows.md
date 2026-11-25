@@ -392,12 +392,18 @@ reopen it.
 
 ## 8. Clocking on the tablet
 
-Address: `/kiosk`, on a tablet kept at the site.
+Address: `/pointeuse`, on a tablet kept at the site (`/kiosk`, its first
+address, still works).
 
 **Set-up (once per tablet).** An administrator opens the Badgeuse tab of the
-site, clicks "Enregistrer une tablette", names it, and gets a code shown once.
-The code is typed on the tablet, which is then tied to that site. A tablet can
-be revoked through the server; there is no button for it.
+site, clicks "Enregistrer une tablette", names it, and gets a link shown once
+(with "Copier le lien"): `…/pointeuse#code=…`. Opened on the tablet, the
+pointeuse is set up at once and tied to that site, with nothing to type; the
+code is kept in that browser and taken off the address. The code rides after
+the "#", which a browser never sends to a server. Opening such a link on a
+tablet already set up replaces its code. Without the link, the code shown
+under it can still be typed at `/pointeuse`. A tablet can be revoked through
+the server; there is no button for it.
 
 **Clocking.**
 1. The tablet shows the names of everyone who clocks at the site (forfait
@@ -727,7 +733,7 @@ log because they are themselves the permanent record.
 | `/sites/:siteId/badgeuse` | Badgeuse | Manager, director, multi-site, HR, ops, admin |
 | `/demandes` | Leave requests to decide or follow | Chef, director, multi-site, HR, admin |
 | `/comptes` | Accounts and roles | Administrator of the organisation |
-| `/kiosk` | Tablet time clock | The tablet's code |
+| `/pointeuse` (also `/kiosk`) | Tablet time clock | The tablet's code, from its set-up link or typed |
 
 ### 16.2 Server routes
 

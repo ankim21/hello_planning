@@ -606,3 +606,11 @@ button.fire.active { border-color: #f97316; background: color-mix(in srgb, #f973
 .week-picker .calendar.by-week tbody tr:hover td, .week-picker .calendar.by-week tbody tr:hover th { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
 .week-picker .calendar.by-week tr.current td, .week-picker .calendar.by-week tr.current th { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
 .week-picker .calendar.by-week td button:hover { background: none; }
+
+/* The pointeuse's set-up link, shown once when a tablet is registered. */
+.pointeuse-link { margin-top: 12px; }
+.pointeuse-link p { margin: 0 0 8px; }
+.pointeuse-link .link-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pointeuse-link .link-line a { overflow-wrap: anywhere; font-weight: 600; }
+.pointeuse-link code { overflow-wrap: anywhere; }
+

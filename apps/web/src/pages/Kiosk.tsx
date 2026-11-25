@@ -1,6 +1,9 @@
 /**
  * The shared tablet's time clock.
  *
+ * Opened from the link given when the tablet is registered
+ * (/pointeuse#code=…), it sets itself up: nothing to type.
+ *
  * Steps: (0) one-time set-up with the tablet's code → (1) find your name in
  * the list, typing letters to narrow it → (2) PIN → (3) clock in / out / break.
  * After a clocking, or 30 seconds without a touch, it returns to step 1.
@@ -39,6 +42,19 @@ function matchesSearch(person: Person, search: string) {
     .every((typed) => words.some((word) => word.startsWith(typed)))
 }
 
+/**
+ * The tablet's code carried by its set-up link, "#code=…". It sits after the
+ * "#", the part of an address a browser never sends to a server. Once kept,
+ * it is taken off the address so it does not stay on screen or in bookmarks.
+ */
+function takeCodeFromLink(): boolean {
+  const code = new URLSearchParams(window.location.hash.slice(1)).get('code')?.trim()
+  if (!code) return false
+  deviceToken.set(code)
+  window.history.replaceState(null, '', window.location.pathname)
+  return true
+}
+
 type Step =
   | { name: 'letters' }
   | { name: 'pin'; person: Person }
@@ -47,7 +63,10 @@ type Step =
 
 export function Kiosk() {
   const [siteName, setSiteName] = useState<string | null>(null)
-  const [needsSetup, setNeedsSetup] = useState(deviceToken.get() === null)
+  // A set-up link replaces whatever code the tablet had, then counts as set up.
+  const [needsSetup, setNeedsSetup] = useState(
+    () => !takeCodeFromLink() && deviceToken.get() === null,
+  )
   const [step, setStep] = useState<Step>({ name: 'letters' })
   const [letters, setLetters] = useState('')
   const [people, setPeople] = useState<Person[] | null>(null)

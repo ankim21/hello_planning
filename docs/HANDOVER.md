@@ -102,7 +102,8 @@ npm test                                   # 88 tests
 The owner also created one real account of their own (role Head chef, no
 employee record yet). Leave it alone unless asked.
 
-- Tablet: `/kiosk`, code `demo-tablet-token-for-development-only`, PIN `1234`.
+- Tablet: `/pointeuse` (also `/kiosk`), code `demo-tablet-token-for-development-only`,
+  PIN `1234`. `/pointeuse#code=<code>` sets a tablet up without typing.
 - Fake mailbox: http://localhost:8025 — every e-mail the app sends lands there.
 - The dev database contains leftovers from manual tests (odd shifts, requests).
   It is disposable.

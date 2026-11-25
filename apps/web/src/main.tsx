@@ -40,6 +40,8 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/demandes" element={<Requests />} />
         <Route path="/comptes" element={<Accounts />} />
 
+        {/* The pointeuse. /kiosk is its first address, kept for tablets already set up. */}
+        <Route path="/pointeuse" element={<Kiosk />} />
         <Route path="/kiosk" element={<Kiosk />} />
       </Routes>
     </BrowserRouter>

@@ -51,7 +51,7 @@ invented, at the site Petit Bao Bastille, with the password `dev-password-123`:
 | `bob@example.com` | Employee, kitchen |
 
 - Administrator: `admin@example.com` with the `SEED_ADMIN_PASSWORD` you set in `.env`.
-- Tablet (clocking): http://localhost:5173/kiosk, code `demo-tablet-token-for-development-only`, PIN `1234` for everyone.
+- Tablet (clocking): http://localhost:5173/pointeuse#code=demo-tablet-token-for-development-only opens it already set up; PIN `1234` for everyone.
 - Tests: `npm test`.
 
 ## Putting it online

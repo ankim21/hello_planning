@@ -154,6 +154,7 @@ function Week({ site }: { site: Site | undefined }) {
   const [tab, setTab] = useState<"planned" | "absences">("planned");
   const [error, setError] = useState<string | null>(null);
   const [newToken, setNewToken] = useState<string | null>(null);
+  const [linkCopied, setLinkCopied] = useState(false);
   const siteId = site?.id;
   const monday = mondayOf(day);
 
@@ -290,6 +291,22 @@ function Week({ site }: { site: Site | undefined }) {
       },
     );
     setNewToken(token);
+    setLinkCopied(false);
+  }
+
+  /** The link that opens the pointeuse already set up: the code rides after "#". */
+  const pointeuseLink = newToken
+    ? `${window.location.origin}/pointeuse#code=${encodeURIComponent(newToken)}`
+    : null;
+
+  async function copyPointeuseLink() {
+    if (!pointeuseLink) return;
+    try {
+      await navigator.clipboard.writeText(pointeuseLink);
+      setLinkCopied(true);
+    } catch {
+      setLinkCopied(false); // no clipboard here: the link stays selectable
+    }
   }
 
   const absences =
@@ -787,13 +804,26 @@ function Week({ site }: { site: Site | undefined }) {
         <section className="panel">
           <h2>Tablettes</h2>
           <button onClick={registerTablet}>Enregistrer une tablette</button>
-          {newToken && (
-            <p className="notice">
-              Tablette enregistrée. Ouvrez <code>/kiosk</code> sur la tablette
-              et saisissez ce code. Il n'est affiché qu'une seule fois :
-              <br />
-              <code>{newToken}</code>
-            </p>
+          {newToken && pointeuseLink && (
+            <div className="notice pointeuse-link">
+              <p>
+                <strong>Tablette enregistrée.</strong> Ouvrez ce lien sur la
+                tablette : la pointeuse s'y ouvre déjà réglée, sans code à
+                saisir. Il n'est affiché qu'une seule fois.
+              </p>
+              <p className="link-line">
+                <a href={pointeuseLink} target="_blank" rel="noreferrer">
+                  {pointeuseLink}
+                </a>
+                <button onClick={copyPointeuseLink}>
+                  {linkCopied ? "Lien copié ✓" : "Copier le lien"}
+                </button>
+              </p>
+              <p className="muted">
+                Sans le lien : ouvrir <code>/pointeuse</code> sur la tablette
+                et saisir ce code : <code>{newToken}</code>
+              </p>
+            </div>
           )}
         </section>
       )}
