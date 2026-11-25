@@ -27,7 +27,7 @@ export function Login() {
   return (
     <main className="narrow">
       <h1 className="brand-title">
-        <Logo size={40} /> PLAN<span>et</span>BAO
+        <Logo size={40} /> Planning
       </h1>
       <form onSubmit={submit} className="stack">
         <label>

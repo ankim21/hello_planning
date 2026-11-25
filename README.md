@@ -1,4 +1,4 @@
-# PLANetBAO
+# Planning
 
 In-house replacement for Skello (project folder: Skellobis). Brick 1: planning and time clock.
 

@@ -237,7 +237,7 @@ Built, checked against a running server and clicked through in a browser:
   (grey / blue / red), and the Shift / Absence editor.
 - Planning by post (a row per post and service) and drag-to-duplicate of shifts.
 - Month view with hours and number of shifts per employee.
-- PLANetBAO header: logo, site menu, tabs Planning / Badgeuse / Mon profil. Screens in French.
+- Header (now « Planning », in the dashboard's light style, without the logo): site menu, tabs Planning / Badgeuse / Mon profil. Screens in French.
 - Badgeuse: validate, correct with a reason, add hours by hand, undo; every change in the audit log.
 - Leave requests: salle decided by the site director, kitchen by the head chef, a director's own
   by the multi-site manager, office and lab by HR; directors and the multi-site manager see all.

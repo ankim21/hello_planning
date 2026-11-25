@@ -14,7 +14,7 @@ function Frame({ children }: { children: React.ReactNode }) {
   return (
     <main className="narrow">
       <h1 className="brand-title">
-        <Logo size={40} /> PLAN<span>et</span>BAO
+        <Logo size={40} /> Planning
       </h1>
       {children}
     </main>

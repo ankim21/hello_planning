@@ -1,4 +1,4 @@
-/** The PLANetBAO mark: a ringed planet among a few stars. */
+/** The application's mark (login pages, browser tab): a ringed planet among a few stars. */
 export function Logo({ size = 28, bare = false }: { size?: number; bare?: boolean }) {
   return (
     <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true">

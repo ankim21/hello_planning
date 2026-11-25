@@ -1,5 +1,5 @@
 /**
- * The frame of "Mon espace", the personal side of PLANetBAO.
+ * The frame of "Mon espace", the personal side of Planning.
  *
  * Four destinations: Ma semaine, Restaurant, Congés, Profil. On a phone they
  * sit in a bar at the bottom, under the thumb; on a computer they move into
@@ -11,7 +11,6 @@ import { Link, NavLink, useNavigate } from 'react-router'
 import { api, ApiError, type MeOverview } from '../api.ts'
 import { AccountMenu } from '../pages/AccountMenu.tsx'
 import { Bell } from '../pages/Bell.tsx'
-import { Logo } from '../pages/Logo.tsx'
 import './me.css'
 import { LeaveIcon, ProfileIcon, TeamIcon, WeekIcon } from './parts.tsx'
 
@@ -34,10 +33,7 @@ export function MeShell({ children }: { children: (me: MeOverview) => ReactNode 
     <div className="me">
       <header className="me-top">
         <Link to="/moi" className="brand">
-          <Logo size={34} bare />
-          <span>
-            PLAN<span className="brand-et">et</span>BAO
-          </span>
+          Planning
         </Link>
 
         <nav className="me-nav" aria-label="Mon espace">

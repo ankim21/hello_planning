@@ -1,4 +1,4 @@
-/* Mon espace — the personal side of PLANetBAO.
+/* Mon espace — the personal side of Planning.
    Designed for a phone first: one column, large touch targets, navigation at
    the bottom under the thumb. From 900px the navigation moves into the header
    and "Ma semaine" uses two columns.
@@ -7,12 +7,11 @@
 .me { min-height: 100vh; padding-bottom: 96px; /* room for the bottom bar */ }
 
 /* ── Header and navigation ── */
-.me-top { position: sticky; top: 0; z-index: 8; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 18px; background: var(--space); color: var(--space-text); }
-.me-top .brand { color: var(--space-text); text-decoration: none; }
+.me-top { position: sticky; top: 0; z-index: 8; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 20px; min-height: 52px; background: var(--banner-bg); color: var(--banner-ink); border-bottom: 1px solid var(--banner-line); }
+.me-top .brand { color: var(--banner-ink); text-decoration: none; }
 .me-top-right { display: flex; align-items: center; gap: 12px; }
-.space-switch { color: var(--space-text); text-decoration: none; font-size: 0.85rem; font-weight: 600; padding: 6px 12px; border: 1px solid rgb(255 255 255 / 0.25); border-radius: 999px; }
-.topbar nav a.space-switch { opacity: 1; margin-left: 8px; }
-.space-switch:hover { background: rgb(255 255 255 / 0.1); }
+.space-switch { color: var(--banner-ink); text-decoration: none; font-size: 0.85rem; font-weight: 600; padding: 6px 12px; border: 1px solid var(--banner-line); border-radius: 8px; }
+.space-switch:hover { background: var(--banner-hover); }
 
 .me-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; background: var(--surface); border-top: 1px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
 .me-nav a { white-space: nowrap; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 4px; border-radius: 12px; color: var(--muted); text-decoration: none; font-size: 0.72rem; font-weight: 600; }
@@ -28,10 +27,10 @@
 
 @media (min-width: 900px) {
   .me { padding-bottom: 0; }
-  .me-nav { position: static; flex: 0 1 auto; background: none; border: none; padding: 0; gap: 4px; }
-  .me-nav a { flex-direction: row; gap: 8px; padding: 8px 14px; font-size: 0.92rem; color: var(--space-text); opacity: 0.72; }
-  .me-nav a:hover { opacity: 1; }
-  .me-nav a.active { color: var(--space-text); background: rgb(255 255 255 / 0.14); opacity: 1; }
+  .me-nav { position: static; flex: 0 1 auto; align-self: stretch; background: none; border: none; padding: 0; gap: 4px; }
+  .me-nav a { flex-direction: row; gap: 8px; padding: 0 12px; border-radius: 0; font-size: 0.92rem; font-weight: 400; color: var(--banner-ink-2); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .me-nav a:hover { color: var(--banner-ink); }
+  .me-nav a.active { color: var(--banner-ink); background: none; border-bottom-color: var(--banner-accent); font-weight: 600; }
   .me-main { padding: 28px 24px 48px; }
   .me-columns { max-width: none; display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 32px; align-items: start; }
   .me-side { position: sticky; top: 84px; }

@@ -1,4 +1,4 @@
-# PLANetBAO — Handover
+# Planning — Handover
 
 Written 2026-11-17 and brought up to date the same evening, after commit
 `72f19bc`. For an agent or developer taking the project over with no access
@@ -21,13 +21,13 @@ The development servers are not left running. Start them as in section 3.
 
 ## 1. What this is
 
-**PLANetBAO** is an in-house replacement for Skello (French workforce
+**Planning** (called PLANetBAO until 2026-11-25) is an in-house replacement for Skello (French workforce
 scheduling SaaS) for Bao Family, a restaurant group: 13 legal entities, each
 with one site (11 restaurants, a lab, an office), about 250 employees,
 collective agreement HCR (IDCC 1979).
 
 The company goal is to internalise its SaaS tools. The project folder is
-called `Skellobis`; the product is called PLANetBAO.
+called `Skellobis`; the product is called Planning.
 
 **Scope so far ("brick 1"):** planning, time clock (badgeuse), leave requests.
 **Not started:** HR administration, payroll export, reports, finance analysis.

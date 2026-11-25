@@ -1,4 +1,4 @@
-# PLANetBAO — What the application does today
+# Planning — What the application does today
 
 Written from the code on 2026-11-17. This document describes every workflow
 that exists, the rules each one applies, and what is not built. It describes
@@ -467,6 +467,8 @@ No match means "sans shift prévu".
 | No clock-out, shift planned | Until the planned end, flagged "Départ non badgé" |
 | No clock-out, no shift | No end, no total, flagged |
 | No planned shift | The clocked times as they are, flagged "Sans shift prévu" |
+| Clock-in and clock-out within the same minute | Nothing: 0 minute, not 24 hours (the same time twice is no longer read as "ends the next day") |
+| Clock-out before the planned start | Nothing: the counted time never runs backwards |
 | Still at work (clocked in less than 16 hours ago, not out) | No end and no total yet |
 
 - Seconds are dropped: 09:00:59 counts as 09:00.

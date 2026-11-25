@@ -7,7 +7,6 @@ import { NavLink, useNavigate } from 'react-router'
 import { api, type ArchiveRequest, type InboxRequest, type Me, type Site } from '../api.ts'
 import { AccountMenu } from './AccountMenu.tsx'
 import { Bell } from './Bell.tsx'
-import { Logo } from './Logo.tsx'
 import { useMe } from './useMe.ts'
 
 const LAST_SITE_KEY = 'planetbao.site'
@@ -86,12 +85,7 @@ export function Shell({ siteId, section = 'planning', children }: Props) {
   return (
     <>
       <header className="topbar">
-        <span className="brand">
-          <Logo size={38} bare />
-          <span>
-            PLAN<span className="brand-et">et</span>BAO
-          </span>
-        </span>
+        <span className="brand">Planning</span>
 
         {sites.length > 0 && (
           <select

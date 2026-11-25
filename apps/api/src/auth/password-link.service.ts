@@ -47,10 +47,10 @@ export class PasswordLinkService {
       purpose === 'INVITE'
         ? {
             to: user.email,
-            subject: 'Votre accès à PLANetBAO',
+            subject: 'Votre accès à Planning',
             paragraphs: [
               'Bonjour,',
-              'Un compte PLANetBAO vient d’être créé pour vous. Vous y trouverez votre planning, vos restaurants et vos demandes de congé.',
+              'Un compte Planning vient d’être créé pour vous. Vous y trouverez votre planning, vos restaurants et vos demandes de congé.',
               'Choisissez votre mot de passe pour vous connecter :',
               link,
               'Ce lien est valable 7 jours et ne fonctionne qu’une fois.',
@@ -58,7 +58,7 @@ export class PasswordLinkService {
           }
         : {
             to: user.email,
-            subject: 'Choisir un nouveau mot de passe PLANetBAO',
+            subject: 'Choisir un nouveau mot de passe Planning',
             paragraphs: [
               'Bonjour,',
               'Voici le lien pour choisir un nouveau mot de passe :',

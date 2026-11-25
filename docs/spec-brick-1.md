@@ -96,7 +96,7 @@ The lab is left out of brick 1.
 | PLN-24 | Day view (present in Skello) | Open |
 | PLN-30 | Month view: one column per day of the month, compact cards, hours and number of shifts per employee | Confirmed |
 | PLN-31 | The editor's title names the employee ("Modifier le shift de …") above the Shift / Absence tabs, on the post's colour | Confirmed |
-| UI-1 | The application is called PLANetBAO, with a space-themed logo | Confirmed |
+| UI-1 | The application is called « Planning » (it was PLANetBAO until 2026-11-25). Its banner follows the group's dashboard: a white strip, the name, tabs underlined in blue. The planet mark stays on the login pages and the browser tab | Confirmed 2026-11-25 |
 | UI-2 | Header: a menu to switch site (site name only, no legal entity), then the tabs Planning, Badgeuse, Mon profil | Confirmed |
 | UI-3 | The interface is in French | Confirmed |
 | UI-4 | The month view covers a calendar month | Confirmed |

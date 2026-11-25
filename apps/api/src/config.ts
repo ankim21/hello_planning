@@ -10,7 +10,7 @@ const schema = z.object({
   NODE_ENV: z.string().default('development'),
   // E-mail is optional: without SMTP_URL nothing is sent.
   SMTP_URL: z.string().optional().transform((url) => url || undefined),
-  MAIL_FROM: z.string().default('PLANetBAO <no-reply@example.com>'),
+  MAIL_FROM: z.string().default('Planning <no-reply@example.com>'),
   APP_URL: z.string().default('http://localhost:5173'),
   // Folder of the built web app (apps/web/dist). Set on a host that runs one
   // process for everything: the API then serves the screens too. Left empty
